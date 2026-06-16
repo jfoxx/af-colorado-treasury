@@ -1,7 +1,7 @@
 {
-    "name": "af-canvas-theme",
-    "version": "1.0.56",
-    "description": "Standard AEM Forms Canvas theme",
+    "name": "af-colorado-treasury",
+    "version": "1.0",
+    "description": "Colorado Treasury",
     "license": "MIT License, Copyright 2022 Adobe Systems Incorporated",
     "scripts": {
         "build": "rimraf dist && mkdir dist && parcel build src/theme.ts --no-cache --dist-dir dist && npm run postcss",

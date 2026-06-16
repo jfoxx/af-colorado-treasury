@@ -1,0 +1,868 @@
+/*
+ * Colorado Treasury – AEM Adaptive Forms Theme
+ * TARGET: Core Components Adaptive Forms (core/fd/components/form/*)
+ *
+ * All selectors use the real cmp-adaptiveform-* BEM classes emitted by
+ * Core Components v1/v2. No Foundation Component (.guideField, .panel-wrapper,
+ * .adaptiveFormContainer) selectors are used here.
+ *
+ * Brand tokens: navy #001970, gray #5C666F, border #A9ABA0, surface #F5F5F5
+ * Fonts: Museo Slab (headings), Museo Sans / Trebuchet MS (body/UI)
+ */
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+
+:root {
+  /* --- Color palette --- */
+  --co-primary:           #001970;   /* Colorado Treasury navy */
+  --co-primary-dark:      #001255;   /* Hover / pressed */
+  --co-primary-light:     #002fa3;   /* Active indicator */
+  --co-primary-subtle:    #e8ecf7;   /* Focus fill, selected bg */
+
+  --co-footer:            #5c666f;   /* Footer / secondary surface */
+  --co-footer-dark:       #3e474f;
+
+  --co-text:              #1a1a1a;   /* Body text */
+  --co-text-secondary:    #5c666f;   /* Help text, captions */
+  --co-text-inverse:      #ffffff;
+
+  --co-border:            #a9aba0;   /* Input borders */
+  --co-border-focus:      #001970;   /* Focus ring */
+  --co-border-error:      #b32317;   /* Error state */
+  --co-border-success:    #2d6a35;   /* Success state */
+
+  --co-surface:           #ffffff;   /* Card / panel bg */
+  --co-surface-alt:       #f5f5f5;   /* Section bg */
+  --co-surface-disabled:  #e8e8e6;
+
+  --co-error:             #b32317;
+  --co-error-bg:          #fdf2f1;
+  --co-success:           #2d6a35;
+  --co-success-bg:        #f0f7f1;
+  --co-warning:           #8a5700;
+  --co-warning-bg:        #fdf5e0;
+
+  /* --- Typography --- */
+  --co-font-heading: "Museo Slab", "Rockwell", Georgia, serif;
+  --co-font-body:    "Trebuchet MS", "Gill Sans", Arial, sans-serif;
+  --co-font-ui:      "Museo Sans", "Trebuchet MS", Arial, sans-serif;
+
+  --co-size-xs:   0.75rem;    /* 12px – error messages */
+  --co-size-sm:   0.875rem;   /* 14px – help text, labels */
+  --co-size-md:   1rem;       /* 16px – input values, body */
+  --co-size-lg:   1.125rem;   /* 18px – field group titles */
+  --co-size-xl:   1.375rem;   /* 22px – panel headings */
+  --co-size-2xl:  1.75rem;    /* 28px – form title */
+
+  --co-weight-normal: 400;
+  --co-weight-medium: 500;
+  --co-weight-bold:   700;
+
+  --co-lh-tight:  1.25;
+  --co-lh-normal: 1.5;
+  --co-lh-loose:  1.75;
+
+  /* --- Spacing --- */
+  --co-space-1:  0.25rem;   /* 4px  */
+  --co-space-2:  0.5rem;    /* 8px  */
+  --co-space-3:  0.75rem;   /* 12px */
+  --co-space-4:  1rem;      /* 16px */
+  --co-space-5:  1.25rem;   /* 20px */
+  --co-space-6:  1.5rem;    /* 24px */
+  --co-space-8:  2rem;      /* 32px */
+  --co-space-10: 2.5rem;    /* 40px */
+  --co-space-12: 3rem;      /* 48px */
+
+  /* --- Layout --- */
+  --co-form-max-width:      800px;
+  --co-field-height:        2.75rem;   /* 44px – WCAG touch target */
+  --co-textarea-min-height: 7rem;
+
+  /* --- Radius --- */
+  --co-radius-sm: 2px;
+  --co-radius-md: 4px;
+  --co-radius-lg: 6px;
+
+  /* --- Shadows --- */
+  --co-shadow-input:  0 1px 2px rgba(0, 0, 0, 0.06);
+  --co-shadow-card:   0 2px 8px rgba(0, 25, 112, 0.08);
+  --co-shadow-focus:  0 0 0 3px rgba(0, 25, 112, 0.25);
+  --co-shadow-error:  0 0 0 3px rgba(179, 35, 23, 0.20);
+
+  /* --- Transitions --- */
+  --co-transition: 180ms ease;
+}
+
+/* ============================================================
+   FORM CONTAINER
+   ============================================================ */
+
+.cmp-adaptiveform-container {
+  font-family: var(--co-font-body);
+  font-size: var(--co-size-md);
+  line-height: var(--co-lh-normal);
+  color: var(--co-text);
+  background-color: var(--co-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cmp-adaptiveform-container *,
+.cmp-adaptiveform-container *::before,
+.cmp-adaptiveform-container *::after {
+  box-sizing: border-box;
+}
+
+form.cmp-adaptiveform-container {
+  max-width: var(--co-form-max-width);
+  margin: 0 auto;
+  padding: var(--co-space-8) var(--co-space-6);
+}
+
+/* ============================================================
+   FORM WRAPPER / GRID
+   ============================================================ */
+
+.cmp-adaptiveform-container__wrapper {
+  width: 100%;
+}
+
+/* ============================================================
+   PANEL / SECTION CONTAINER
+   ============================================================ */
+
+.cmp-adaptiveform-container .cmp-container {
+  background-color: var(--co-surface);
+  border: 1px solid var(--co-border);
+  border-radius: var(--co-radius-lg);
+  padding: var(--co-space-8);
+  margin-bottom: var(--co-space-8);
+  box-shadow: var(--co-shadow-card);
+}
+
+.cmp-adaptiveform-container .cmp-container .cmp-container {
+  background-color: var(--co-surface-alt);
+  border-color: transparent;
+  box-shadow: none;
+  padding: var(--co-space-6);
+  margin-bottom: var(--co-space-6);
+}
+
+.cmp-container__label-container {
+  margin-bottom: var(--co-space-6);
+  padding-bottom: var(--co-space-4);
+  border-bottom: 2px solid var(--co-surface-alt);
+}
+
+.cmp-container__label {
+  font-family: var(--co-font-heading);
+  font-size: var(--co-size-xl);
+  font-weight: var(--co-weight-bold);
+  color: var(--co-primary);
+  line-height: var(--co-lh-tight);
+  margin: 0;
+  display: block;
+}
+
+.cmp-container__label-container:not(:has(.cmp-container__label:not(:empty))) {
+  display: none;
+}
+
+/* ============================================================
+   SHARED FIELD WRAPPER
+   ============================================================ */
+
+.cmp-adaptiveform-textinput,
+.cmp-adaptiveform-emailinput,
+.cmp-adaptiveform-numberinput,
+.cmp-adaptiveform-datepicker,
+.cmp-adaptiveform-checkbox,
+.cmp-adaptiveform-dropdown,
+.cmp-adaptiveform-radiobutton,
+.cmp-adaptiveform-fileinput,
+.cmp-adaptiveform-telephoneinput,
+.cmp-adaptiveform-text,
+.cmp-adaptiveform-title,
+.cmp-adaptiveform-image,
+.cmp-adaptiveform-button {
+  margin-bottom: var(--co-space-6);
+}
+
+/* ============================================================
+   LABELS
+   ============================================================ */
+
+.cmp-adaptiveform-textinput__label,
+.cmp-adaptiveform-emailinput__label,
+.cmp-adaptiveform-numberinput__label,
+.cmp-adaptiveform-datepicker__label,
+.cmp-adaptiveform-dropdown__label,
+.cmp-adaptiveform-radiobutton__label,
+.cmp-adaptiveform-telephoneinput__label,
+.cmp-adaptiveform-fileinput__label,
+.cmp-adaptiveform-checkbox__label {
+  display: block;
+  font-family: var(--co-font-ui);
+  font-size: var(--co-size-sm);
+  font-weight: var(--co-weight-medium);
+  color: var(--co-text);
+  margin-bottom: var(--co-space-2);
+  line-height: var(--co-lh-tight);
+  cursor: default;
+}
+
+.cmp-adaptiveform-textinput__label-container,
+.cmp-adaptiveform-emailinput__label-container,
+.cmp-adaptiveform-numberinput__label-container,
+.cmp-adaptiveform-datepicker__label-container,
+.cmp-adaptiveform-dropdown__label-container,
+.cmp-adaptiveform-telephoneinput__label-container,
+.cmp-adaptiveform-fileinput__label-container {
+  margin-bottom: var(--co-space-2);
+}
+
+.cmp-adaptiveform-textinput__label abbr[title="required"],
+.cmp-adaptiveform-emailinput__label abbr[title="required"],
+.cmp-adaptiveform-numberinput__label abbr[title="required"],
+.cmp-adaptiveform-datepicker__label abbr[title="required"],
+.cmp-adaptiveform-dropdown__label abbr[title="required"],
+.cmp-adaptiveform-telephoneinput__label abbr[title="required"],
+.cmp-adaptiveform-fileinput__label abbr[title="required"] {
+  color: var(--co-error);
+  text-decoration: none;
+  margin-left: var(--co-space-1);
+  font-weight: var(--co-weight-bold);
+}
+
+/* ============================================================
+   INPUT WIDGETS
+   ============================================================ */
+
+.cmp-adaptiveform-textinput__widget,
+.cmp-adaptiveform-emailinput__widget,
+.cmp-adaptiveform-numberinput__widget,
+.cmp-adaptiveform-datepicker__widget,
+.cmp-adaptiveform-telephoneinput__widget,
+.cmp-adaptiveform-dropdown__widget {
+  display: block;
+  width: 100%;
+  height: var(--co-field-height);
+  padding: 0 var(--co-space-4);
+  font-family: var(--co-font-body);
+  font-size: var(--co-size-md);
+  color: var(--co-text);
+  background-color: var(--co-surface);
+  border: 1px solid var(--co-border);
+  border-radius: var(--co-radius-md);
+  box-shadow: var(--co-shadow-input);
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color var(--co-transition), box-shadow var(--co-transition);
+}
+
+.cmp-adaptiveform-textinput__widget[rows],
+textarea.cmp-adaptiveform-textinput__widget {
+  height: auto;
+  min-height: var(--co-textarea-min-height);
+  padding: var(--co-space-3) var(--co-space-4);
+  resize: vertical;
+  line-height: var(--co-lh-normal);
+}
+
+.cmp-adaptiveform-textinput__widget::placeholder,
+.cmp-adaptiveform-emailinput__widget::placeholder,
+.cmp-adaptiveform-numberinput__widget::placeholder,
+.cmp-adaptiveform-telephoneinput__widget::placeholder,
+.cmp-adaptiveform-datepicker__widget::placeholder {
+  color: var(--co-text-secondary);
+  opacity: 0.7;
+}
+
+.cmp-adaptiveform-textinput__widget:focus,
+.cmp-adaptiveform-emailinput__widget:focus,
+.cmp-adaptiveform-numberinput__widget:focus,
+.cmp-adaptiveform-datepicker__widget:focus,
+.cmp-adaptiveform-telephoneinput__widget:focus,
+.cmp-adaptiveform-dropdown__widget:focus {
+  outline: none;
+  border-color: var(--co-border-focus);
+  box-shadow: var(--co-shadow-focus);
+}
+
+.cmp-adaptiveform-textinput__widget:hover:not(:focus):not(:disabled),
+.cmp-adaptiveform-emailinput__widget:hover:not(:focus):not(:disabled),
+.cmp-adaptiveform-numberinput__widget:hover:not(:focus):not(:disabled),
+.cmp-adaptiveform-datepicker__widget:hover:not(:focus):not(:disabled),
+.cmp-adaptiveform-telephoneinput__widget:hover:not(:focus):not(:disabled),
+.cmp-adaptiveform-dropdown__widget:hover:not(:focus):not(:disabled) {
+  border-color: var(--co-primary-light);
+}
+
+.cmp-adaptiveform-textinput__widget:disabled,
+.cmp-adaptiveform-emailinput__widget:disabled,
+.cmp-adaptiveform-numberinput__widget:disabled,
+.cmp-adaptiveform-datepicker__widget:disabled,
+.cmp-adaptiveform-telephoneinput__widget:disabled,
+.cmp-adaptiveform-dropdown__widget:disabled {
+  background-color: var(--co-surface-disabled);
+  color: var(--co-text-secondary);
+  cursor: not-allowed;
+  border-color: var(--co-border);
+  box-shadow: none;
+}
+
+.cmp-adaptiveform-textinput__widget:read-only,
+.cmp-adaptiveform-emailinput__widget:read-only,
+.cmp-adaptiveform-numberinput__widget:read-only {
+  background-color: var(--co-surface-alt);
+  border-color: var(--co-border);
+  color: var(--co-text);
+  cursor: default;
+}
+
+[data-cmp-valid="false"] .cmp-adaptiveform-textinput__widget,
+[data-cmp-valid="false"] .cmp-adaptiveform-emailinput__widget,
+[data-cmp-valid="false"] .cmp-adaptiveform-numberinput__widget,
+[data-cmp-valid="false"] .cmp-adaptiveform-datepicker__widget,
+[data-cmp-valid="false"] .cmp-adaptiveform-telephoneinput__widget,
+[data-cmp-valid="false"] .cmp-adaptiveform-dropdown__widget {
+  border-color: var(--co-border-error);
+  box-shadow: var(--co-shadow-error);
+}
+
+/* ============================================================
+   DATE PICKER
+   ============================================================ */
+
+.cmp-adaptiveform-datepicker__widget {
+  font-family: var(--co-font-body);
+  padding: 0 var(--co-space-3);
+}
+
+/* ============================================================
+   NUMBER INPUT
+   ============================================================ */
+
+.cmp-adaptiveform-numberinput__widget::-webkit-inner-spin-button,
+.cmp-adaptiveform-numberinput__widget::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.cmp-adaptiveform-numberinput__widget[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ============================================================
+   DROPDOWN / SELECT
+   ============================================================ */
+
+.cmp-adaptiveform-dropdown__widget {
+  padding-right: var(--co-space-10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23001970' d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--co-space-3) center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+/* ============================================================
+   CHECKBOX
+   ============================================================ */
+
+.cmp-adaptiveform-checkbox__widget-container {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--co-space-3);
+  cursor: pointer;
+}
+
+.cmp-adaptiveform-checkbox__widget {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  margin-top: 0.125rem;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid var(--co-border);
+  border-radius: var(--co-radius-sm);
+  background-color: var(--co-surface);
+  cursor: pointer;
+  transition: border-color var(--co-transition), background-color var(--co-transition), box-shadow var(--co-transition);
+}
+
+.cmp-adaptiveform-checkbox__widget:hover:not(:disabled) {
+  border-color: var(--co-primary);
+}
+
+.cmp-adaptiveform-checkbox__widget:focus {
+  outline: none;
+  box-shadow: var(--co-shadow-focus);
+}
+
+.cmp-adaptiveform-checkbox__widget:checked {
+  background-color: var(--co-primary);
+  border-color: var(--co-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none' d='M3 8l3.5 3.5L13 5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px;
+}
+
+.cmp-adaptiveform-checkbox__widget:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cmp-adaptiveform-checkbox__label {
+  display: inline;
+  font-size: var(--co-size-md);
+  font-weight: var(--co-weight-normal);
+  color: var(--co-text);
+  line-height: var(--co-lh-normal);
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.cmp-adaptiveform-checkbox__help-container {
+  font-size: var(--co-size-xs);
+  color: var(--co-text-secondary);
+  line-height: var(--co-lh-normal);
+  margin-bottom: var(--co-space-2);
+}
+
+/* ============================================================
+   RADIO BUTTON GROUP
+   ============================================================ */
+
+.cmp-adaptiveform-radiobutton__widget-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--co-space-3);
+  margin-top: var(--co-space-2);
+}
+
+.cmp-adaptiveform-radiobutton__widget-container--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--co-space-4);
+}
+
+.cmp-adaptiveform-radiobutton__option {
+  display: flex;
+  align-items: center;
+  gap: var(--co-space-3);
+  cursor: pointer;
+}
+
+.cmp-adaptiveform-radiobutton__widget {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid var(--co-border);
+  border-radius: 50%;
+  background-color: var(--co-surface);
+  cursor: pointer;
+  transition: border-color var(--co-transition), box-shadow var(--co-transition);
+}
+
+.cmp-adaptiveform-radiobutton__widget:hover:not(:disabled) {
+  border-color: var(--co-primary);
+}
+
+.cmp-adaptiveform-radiobutton__widget:focus {
+  outline: none;
+  box-shadow: var(--co-shadow-focus);
+}
+
+.cmp-adaptiveform-radiobutton__widget:checked {
+  border-color: var(--co-primary);
+  border-width: 5px;
+  background-color: var(--co-surface);
+  box-shadow: inset 0 0 0 2px var(--co-surface);
+}
+
+@supports (accent-color: red) {
+  .cmp-adaptiveform-radiobutton__widget:checked {
+    background-color: var(--co-primary);
+    border-width: 2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='4' fill='%23fff'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+}
+
+.cmp-adaptiveform-radiobutton__option-label {
+  font-size: var(--co-size-md);
+  color: var(--co-text);
+  line-height: var(--co-lh-normal);
+  cursor: pointer;
+}
+
+.cmp-adaptiveform-radiobutton__widget:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   ERROR MESSAGES
+   ============================================================ */
+
+.cmp-adaptiveform-textinput__errormessage,
+.cmp-adaptiveform-emailinput__errormessage,
+.cmp-adaptiveform-numberinput__errormessage,
+.cmp-adaptiveform-datepicker__errormessage,
+.cmp-adaptiveform-dropdown__errormessage,
+.cmp-adaptiveform-telephoneinput__errormessage,
+.cmp-adaptiveform-radiobutton__errormessage,
+.cmp-adaptiveform-checkbox__errormessage,
+.cmp-adaptiveform-fileinput__errormessage {
+  font-size: var(--co-size-xs);
+  color: var(--co-error);
+  margin-top: var(--co-space-1);
+  line-height: var(--co-lh-normal);
+  min-height: 0;
+  display: block;
+}
+
+.cmp-adaptiveform-textinput__errormessage:empty,
+.cmp-adaptiveform-emailinput__errormessage:empty,
+.cmp-adaptiveform-numberinput__errormessage:empty,
+.cmp-adaptiveform-datepicker__errormessage:empty,
+.cmp-adaptiveform-dropdown__errormessage:empty,
+.cmp-adaptiveform-telephoneinput__errormessage:empty,
+.cmp-adaptiveform-radiobutton__errormessage:empty,
+.cmp-adaptiveform-checkbox__errormessage:empty,
+.cmp-adaptiveform-fileinput__errormessage:empty {
+  display: none;
+}
+
+.cmp-adaptiveform-textinput__errormessage:not(:empty)::before,
+.cmp-adaptiveform-emailinput__errormessage:not(:empty)::before,
+.cmp-adaptiveform-numberinput__errormessage:not(:empty)::before,
+.cmp-adaptiveform-datepicker__errormessage:not(:empty)::before,
+.cmp-adaptiveform-dropdown__errormessage:not(:empty)::before,
+.cmp-adaptiveform-telephoneinput__errormessage:not(:empty)::before,
+.cmp-adaptiveform-checkbox__errormessage:not(:empty)::before,
+.cmp-adaptiveform-fileinput__errormessage:not(:empty)::before {
+  content: "⚠ ";
+  font-size: 0.7em;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   STATIC TEXT / RICH TEXT
+   ============================================================ */
+
+.cmp-adaptiveform-text {
+  font-size: var(--co-size-md);
+  color: var(--co-text);
+  line-height: var(--co-lh-loose);
+  margin-bottom: var(--co-space-6);
+}
+
+.cmp-adaptiveform-text p {
+  margin: 0 0 var(--co-space-3);
+}
+
+.cmp-adaptiveform-text p:last-child {
+  margin-bottom: 0;
+}
+
+.cmp-adaptiveform-text em,
+.cmp-adaptiveform-text i {
+  font-style: italic;
+  color: var(--co-text-secondary);
+}
+
+.cmp-adaptiveform-text strong,
+.cmp-adaptiveform-text b {
+  font-weight: var(--co-weight-bold);
+  color: var(--co-text);
+}
+
+.cmp-adaptiveform-text a {
+  color: var(--co-primary);
+  text-decoration: underline;
+}
+
+.cmp-adaptiveform-text a:hover {
+  color: var(--co-primary-dark);
+}
+
+/* ============================================================
+   TITLE COMPONENT
+   ============================================================ */
+
+.cmp-adaptiveform-title {
+  font-family: var(--co-font-heading);
+  font-size: var(--co-size-2xl);
+  font-weight: var(--co-weight-bold);
+  color: var(--co-primary);
+  line-height: var(--co-lh-tight);
+  margin: 0 0 var(--co-space-2);
+  padding-bottom: var(--co-space-6);
+  border-bottom: 3px solid var(--co-primary);
+}
+
+/* ============================================================
+   BUTTON
+   ============================================================ */
+
+.cmp-adaptiveform-button {
+  display: inline-block;
+}
+
+.cmp-adaptiveform-button__widget,
+button.cmp-adaptiveform-button__widget {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--co-space-2);
+  height: var(--co-field-height);
+  padding: 0 var(--co-space-8);
+  font-family: var(--co-font-ui);
+  font-size: var(--co-size-md);
+  font-weight: var(--co-weight-bold);
+  color: var(--co-text-inverse);
+  background-color: var(--co-primary);
+  border: 2px solid var(--co-primary);
+  border-radius: var(--co-radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: background-color var(--co-transition), border-color var(--co-transition), box-shadow var(--co-transition);
+  white-space: nowrap;
+}
+
+.cmp-adaptiveform-button__widget:hover:not(:disabled) {
+  background-color: var(--co-primary-dark);
+  border-color: var(--co-primary-dark);
+}
+
+.cmp-adaptiveform-button__widget:focus {
+  outline: none;
+  box-shadow: var(--co-shadow-focus);
+}
+
+.cmp-adaptiveform-button__widget:active:not(:disabled) {
+  background-color: var(--co-primary-light);
+  border-color: var(--co-primary-light);
+  transform: translateY(1px);
+}
+
+.cmp-adaptiveform-button__widget:disabled {
+  background-color: var(--co-surface-disabled);
+  border-color: var(--co-surface-disabled);
+  color: var(--co-text-secondary);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cmp-adaptiveform-button__widget.secondary,
+.cmp-adaptiveform-button__widget[data-variant="secondary"] {
+  color: var(--co-primary);
+  background-color: transparent;
+  border-color: var(--co-primary);
+}
+
+.cmp-adaptiveform-button__widget.secondary:hover:not(:disabled),
+.cmp-adaptiveform-button__widget[data-variant="secondary"]:hover:not(:disabled) {
+  background-color: var(--co-primary-subtle);
+}
+
+.cmp-adaptiveform-button:first-of-type .cmp-adaptiveform-button__widget[type="reset"],
+.cmp-adaptiveform-button__widget[type="reset"] {
+  color: var(--co-primary);
+  background-color: transparent;
+  border-color: var(--co-primary);
+}
+
+.cmp-adaptiveform-button + .cmp-adaptiveform-button {
+  margin-left: var(--co-space-4);
+}
+
+/* ============================================================
+   FILE INPUT / UPLOAD
+   ============================================================ */
+
+.cmp-adaptiveform-fileinput__widget {
+  display: block;
+  width: 100%;
+  padding: var(--co-space-3) var(--co-space-4);
+  font-family: var(--co-font-body);
+  font-size: var(--co-size-sm);
+  color: var(--co-text);
+  background-color: var(--co-surface-alt);
+  border: 1px dashed var(--co-border);
+  border-radius: var(--co-radius-md);
+  cursor: pointer;
+  transition: border-color var(--co-transition), background-color var(--co-transition);
+}
+
+.cmp-adaptiveform-fileinput__widget:hover {
+  border-color: var(--co-primary);
+  background-color: var(--co-primary-subtle);
+}
+
+.cmp-adaptiveform-fileinput__widget:focus {
+  outline: none;
+  border-color: var(--co-border-focus);
+  box-shadow: var(--co-shadow-focus);
+}
+
+/* ============================================================
+   WIZARD / TABS NAVIGATION
+   ============================================================ */
+
+.cmp-adaptiveform-wizard__nav {
+  display: flex;
+  list-style: none;
+  margin: 0 0 var(--co-space-8);
+  padding: 0;
+  border-bottom: 2px solid var(--co-border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cmp-adaptiveform-wizard__tab {
+  display: flex;
+  align-items: center;
+  padding: var(--co-space-3) var(--co-space-6);
+  font-family: var(--co-font-ui);
+  font-size: var(--co-size-sm);
+  font-weight: var(--co-weight-medium);
+  color: var(--co-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color var(--co-transition), border-color var(--co-transition);
+}
+
+.cmp-adaptiveform-wizard__tab:hover {
+  color: var(--co-primary);
+}
+
+.cmp-adaptiveform-wizard__tab--active,
+.cmp-adaptiveform-wizard__tab[aria-selected="true"] {
+  color: var(--co-primary);
+  border-bottom-color: var(--co-primary);
+  font-weight: var(--co-weight-bold);
+}
+
+/* ============================================================
+   TABS LAYOUT (tabsOnTop)
+   ============================================================ */
+
+.cmp-adaptiveform-tabsontop__tablist {
+  display: flex;
+  list-style: none;
+  margin: 0 0 var(--co-space-6);
+  padding: 0;
+  border-bottom: 2px solid var(--co-border);
+}
+
+.cmp-adaptiveform-tabsontop__tab {
+  padding: var(--co-space-3) var(--co-space-5);
+  font-size: var(--co-size-sm);
+  font-weight: var(--co-weight-medium);
+  color: var(--co-text-secondary);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  transition: color var(--co-transition), border-color var(--co-transition);
+}
+
+.cmp-adaptiveform-tabsontop__tab--active,
+.cmp-adaptiveform-tabsontop__tab[aria-selected="true"] {
+  color: var(--co-primary);
+  border-bottom-color: var(--co-primary);
+  font-weight: var(--co-weight-bold);
+}
+
+/* ============================================================
+   THANK YOU / SUCCESS PAGE
+   ============================================================ */
+
+.cmp-adaptiveform-container__thankyou-message {
+  text-align: center;
+  padding: var(--co-space-12) var(--co-space-6);
+  background-color: var(--co-success-bg);
+  border: 1px solid var(--co-success);
+  border-radius: var(--co-radius-lg);
+  color: var(--co-success);
+  font-family: var(--co-font-heading);
+  font-size: var(--co-size-xl);
+  font-weight: var(--co-weight-bold);
+  line-height: var(--co-lh-loose);
+}
+
+/* ============================================================
+   VISIBILITY
+   ============================================================ */
+
+[data-cmp-visible="false"] {
+  display: none !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 640px) {
+  form.cmp-adaptiveform-container {
+    padding: var(--co-space-6) var(--co-space-4);
+  }
+
+  .cmp-adaptiveform-container .cmp-container {
+    padding: var(--co-space-6) var(--co-space-4);
+  }
+
+  .cmp-adaptiveform-button__widget {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cmp-adaptiveform-button + .cmp-adaptiveform-button {
+    margin-left: 0;
+    margin-top: var(--co-space-3);
+  }
+
+  .cmp-adaptiveform-wizard__nav {
+    gap: 0;
+  }
+
+  .cmp-adaptiveform-wizard__tab {
+    padding: var(--co-space-3) var(--co-space-4);
+    font-size: var(--co-size-xs);
+  }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+
+@media print {
+  form.cmp-adaptiveform-container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .cmp-adaptiveform-container .cmp-container {
+    border: 1px solid #ccc;
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+
+  .cmp-adaptiveform-button {
+    display: none;
+  }
+}
